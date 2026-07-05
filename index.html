@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>聊天</title>
+</head>
+<body>
+
+    <!-- 訊息顯示區 -->
+    <div id="messages">
+    </div>
+
+    <!-- 輸入區 -->
+    <input type="text" id="input" placeholder="輸入訊息...">
+    <button onclick="send()">送出</button>
+
+    <script>
+        function send() {
+            // 抓取輸入框的文字
+            const text = document.getElementById('input').value;
+            
+            // 如果是空的就不做任何事
+            if (!text) return;
+
+            // 把訊息加到顯示區
+            const messages = document.getElementById('messages');
+            messages.innerHTML += '<p>' + text + '</p>';
+
+            // 清空輸入框
+            document.getElementById('input').value = '';
+        }
+    </script>
+
+</body>
+</html>
